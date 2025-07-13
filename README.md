@@ -7,6 +7,8 @@
 - **Data Security**: Follows a **decentralized architecture** where each agent independently represents a person and their calendar, ensuring privacy and data isolation.
 - **Latency Optimization**: Leveraging custom caching strategies and vLLM performance tuning to reduce response times for real-time scheduling demands.
 
+**it might not be the fastest!! but it has the most scalable approach!! we have focused on timeslots selection !! based on timezones of users,time of day!** 
+
 > ✅ For the **AMD Hackathon**, we implemented a **single agent handling all tasks**, but the system is designed to support **multiple agents**, each corresponding to individual calendars. These agents interact through a **block-type decentralized calendar server** facilitated by **NATS JetStream** for reliable communication.
 
 ### 🔒 **Security & Privacy**
