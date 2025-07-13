@@ -25,7 +25,6 @@
 
 We **deployed our own custom LLM inference server** without relying on LangChain or any off-the-shelf agent framework. The vLLM server was optimized with:
 
-```
 HIP_VISIBLE_DEVICES=0 vllm serve /home/user/Models/deepseek-ai/DeepSeek-R1-Distill-Llama-70B \
   --speculative-config '{"model":"/home/user/Models/deepseek-ai/DeepSeek-R1-Distill-Llama-8B","num_speculative_tokens":7}' \
   --gpu-memory-utilization 0.9 \
@@ -38,7 +37,7 @@ HIP_VISIBLE_DEVICES=0 vllm serve /home/user/Models/deepseek-ai/DeepSeek-R1-Disti
   --port 3000 \
   --max-num-seqs 128 \
   --max-num-batched-tokens 2048 \
-  --distributed-executor-backend "mp" bash```
+  --distributed-executor-backend "mp" bash
 
 
 We built a sophisticated calendar scheduling system that uses **speculative decoding** with **DeepSeek Distilled Llama 70B** and **7B models** on **AMD GPUs** with **ROCm**. This system intelligently extracts meeting constraints from emails and creates optimized time slots using advanced AI techniques.
