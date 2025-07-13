@@ -4,11 +4,14 @@
 
 We built a sophisticated calendar scheduling system that uses **speculative decoding** with **DeepSeek Distilled Llama 70B** and **7B models** on **AMD GPUs** with **ROCm**. This system intelligently extracts meeting constraints from emails and creates optimized time slots using advanced AI techniques.
 
+---
+
 ## 🧠 Core Concepts & Logic
 
 ### 1. **Speculative Decoding Architecture**
 
-**What it is**: A technique that uses a smaller, faster model to "guess" what the larger model will output, then validates with the larger model. This dramatically speeds up inference.
+**What it is**:  
+A technique that uses a smaller, faster model to "guess" what the larger model will output, then validates with the larger model. This dramatically speeds up inference.
 
 **How we implemented it**:
 - **Large Model**: DeepSeek Distilled Llama 70B (high quality, slow)
@@ -19,6 +22,8 @@ We built a sophisticated calendar scheduling system that uses **speculative deco
 - 2-3x faster inference
 - Maintains quality of larger model
 - Perfect for real-time calendar scheduling
+
+---
 
 ### 2. **Multi-Modal Meeting Analysis**
 
@@ -36,6 +41,8 @@ We built a sophisticated calendar scheduling system that uses **speculative deco
 - **Best Availability**: whenever works, flexible, convenient
 - **Precise Time**: specific time requests
 - **Normal**: regular meeting requests
+
+---
 
 ### 3. **Advanced Slot Weighting Algorithm**
 
@@ -64,6 +71,8 @@ We built a sophisticated calendar scheduling system that uses **speculative deco
    - Weight = 1.0 - (time_diff_hours * 0.1)
    - Closer slots get higher weights
 
+---
+
 ### 4. **Distributed Architecture**
 
 **Three-Component System**:
@@ -85,6 +94,8 @@ We built a sophisticated calendar scheduling system that uses **speculative deco
    - NATS subscribers for real-time updates
    - Calendar integration
 
+---
+
 ### 5. **Real-Time Communication (NATS)**
 
 **Message Patterns**:
@@ -99,6 +110,8 @@ We built a sophisticated calendar scheduling system that uses **speculative deco
 - Health check monitoring
 - Real-time updates
 
+---
+
 ### 6. **Conflict Resolution & Optimization**
 
 **Time-Based Indexing**:
@@ -111,6 +124,8 @@ We built a sophisticated calendar scheduling system that uses **speculative deco
 - **Precise Mode**: 11 slots around target time
 - **Conflict Avoidance**: Skips occupied slots
 - **Boundary Checking**: Ensures slots within day limits
+
+---
 
 ### 7. **Error Handling & Resilience**
 
@@ -126,7 +141,9 @@ We built a sophisticated calendar scheduling system that uses **speculative deco
 - Connection pooling
 - Indexed queries for speed
 
-## ��️ Technical Stack
+---
+
+## 📈 Technical Stack
 
 ### **AI/ML Stack**:
 - **Speculative Decoding**: Custom implementation
@@ -153,6 +170,8 @@ We built a sophisticated calendar scheduling system that uses **speculative deco
 - **aiohttp**: Async HTTP client
 - **requests**: Synchronous HTTP client
 
+---
+
 ## 🚀 Performance Optimizations
 
 ### **Algorithmic Optimizations**:
@@ -168,6 +187,8 @@ We built a sophisticated calendar scheduling system that uses **speculative deco
 3. **Memory Management**: Efficient data structures
 4. **Caching**: Reduce redundant API calls
 5. **Error Recovery**: Graceful degradation
+
+---
 
 ## 🔧 Key Features
 
@@ -195,6 +216,8 @@ We built a sophisticated calendar scheduling system that uses **speculative deco
 - Network timeout handling
 - Graceful degradation
 
+---
+
 ## 🎯 Use Cases
 
 1. **Executive Assistants**: Automated meeting scheduling
@@ -202,5 +225,7 @@ We built a sophisticated calendar scheduling system that uses **speculative deco
 3. **Calendar Apps**: Intelligent slot suggestions
 4. **Email Clients**: Direct scheduling from emails
 5. **Project Managers**: Deadline-aware scheduling
+
+---
 
 This system represents a significant advancement in AI-powered calendar scheduling, combining cutting-edge speculative decoding with practical business logic to create an intelligent, efficient, and user-friendly scheduling solution.
