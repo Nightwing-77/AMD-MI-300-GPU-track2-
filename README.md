@@ -25,7 +25,7 @@
 
 We **deployed our own custom LLM inference server** without relying on LangChain or any off-the-shelf agent framework. The vLLM server was optimized with:
 
-```bash
+```
 HIP_VISIBLE_DEVICES=0 vllm serve /home/user/Models/deepseek-ai/DeepSeek-R1-Distill-Llama-70B \
   --speculative-config '{"model":"/home/user/Models/deepseek-ai/DeepSeek-R1-Distill-Llama-8B","num_speculative_tokens":7}' \
   --gpu-memory-utilization 0.9 \
