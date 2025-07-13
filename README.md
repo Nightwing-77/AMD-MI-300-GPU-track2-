@@ -1,6 +1,45 @@
 # 🗓️ Intelligent Calendar Scheduling System
 
-## Overview
+## 🎯 Our Main Targets
+
+- **Scalability**: Built to scale across multiple users, events, and agents in a distributed system.
+- **Flexibility**: Designed to accommodate various algorithms, custom weightings, and bias mechanisms tailored to different scheduling priorities.
+- **Data Security**: Follows a **decentralized architecture** where each agent independently represents a person and their calendar, ensuring privacy and data isolation.
+- **Latency Optimization**: Leveraging custom caching strategies and vLLM performance tuning to reduce response times for real-time scheduling demands.
+
+> ✅ For the **AMD Hackathon**, we implemented a **single agent handling all tasks**, but the system is designed to support **multiple agents**, each corresponding to individual calendars. These agents interact through a **block-type decentralized calendar server** facilitated by **NATS JetStream** for reliable communication.
+
+### 🔒 **Security & Privacy**
+- Decentralized design ensures each agent processes only its corresponding user data.
+- Reduces the risk of data leakage and central point failures.
+- All communication between agents and servers is secured via token authentication and controlled message flows.
+
+### 🚀 **Why NATS JetStream?**
+- **Persistence**: Guarantees message delivery with durability.
+- **At-Least-Once Delivery**: Ensures no critical scheduling information is lost.
+- **Scalability**: Efficiently manages millions of messages across distributed agents.
+- **Stream Replay**: Ability to replay past messages for auditing and debugging.
+- **Backpressure Handling**: Prevents overloading slower clients with intelligent flow control.
+
+### ⚡ **vLLM Deployment & Latency Optimizations**
+
+We **deployed our own custom LLM inference server** without relying on LangChain or any off-the-shelf agent framework. The vLLM server was optimized with:
+
+```bash
+HIP_VISIBLE_DEVICES=0 vllm serve /home/user/Models/deepseek-ai/DeepSeek-R1-Distill-Llama-70B \
+  --speculative-config '{"model":"/home/user/Models/deepseek-ai/DeepSeek-R1-Distill-Llama-8B","num_speculative_tokens":7}' \
+  --gpu-memory-utilization 0.9 \
+  --swap-space 16 \
+  --disable-log-requests \
+  --dtype float16 \
+  --max-model-len 2048 \
+  --tensor-parallel-size 1 \
+  --host 0.0.0.0 \
+  --port 3000 \
+  --max-num-seqs 128 \
+  --max-num-batched-tokens 2048 \
+  --distributed-executor-backend "mp"
+
 
 We built a sophisticated calendar scheduling system that uses **speculative decoding** with **DeepSeek Distilled Llama 70B** and **7B models** on **AMD GPUs** with **ROCm**. This system intelligently extracts meeting constraints from emails and creates optimized time slots using advanced AI techniques.
 
